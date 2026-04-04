@@ -34,19 +34,21 @@ public class AdaptationLogic2Procedure {
 		}
 		if (entity.isSprinting()) {
 			{
-				PotionOfDarwinismModVariables.PlayerVariables _vars = entity.getData(PotionOfDarwinismModVariables.PLAYER_VARIABLES);
-				_vars.sprintCounter = entity.getData(PotionOfDarwinismModVariables.PLAYER_VARIABLES).sprintCounter + 1;
-				_vars.markSyncDirty();
+				entity.getCapability(PotionOfDarwinismModVariables.PLAYER_VARIABLES).ifPresent(capability -> {
+					capability.sprintCounter = entity.getCapability(PotionOfDarwinismModVariables.PLAYER_VARIABLES).orElseGet(PotionOfDarwinismModVariables.PlayerVariables::new).sprintCounter + 1;
+					capability.markSyncDirty();
+				});
 			}
-			if (entity.getData(PotionOfDarwinismModVariables.PLAYER_VARIABLES).sprintCounter > 60) {
+			if (entity.getCapability(PotionOfDarwinismModVariables.PLAYER_VARIABLES).orElseGet(PotionOfDarwinismModVariables.PlayerVariables::new).sprintCounter > 60) {
 				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 					_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 120, 2, false, false));
 			}
 		} else {
 			{
-				PotionOfDarwinismModVariables.PlayerVariables _vars = entity.getData(PotionOfDarwinismModVariables.PLAYER_VARIABLES);
-				_vars.sprintCounter = 0;
-				_vars.markSyncDirty();
+				entity.getCapability(PotionOfDarwinismModVariables.PLAYER_VARIABLES).ifPresent(capability -> {
+					capability.sprintCounter = 0;
+					capability.markSyncDirty();
+				});
 			}
 		}
 		if ((entity instanceof Player _plr ? _plr.getFoodData().getFoodLevel() : 0) < 2 && Math.random() < 0.1) {
@@ -95,12 +97,14 @@ public class AdaptationLogic2Procedure {
 				_player.causeFoodExhaustion((float) (-0.013));
 		}
 		if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-			_entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, (int) Math.round(entity.getData(PotionOfDarwinismModVariables.PLAYER_VARIABLES).darwinismAdrenaline / 3), false, false));
-		if (entity.getData(PotionOfDarwinismModVariables.PLAYER_VARIABLES).darwinismAdrenaline > 0) {
+			_entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60,
+					(int) Math.round(entity.getCapability(PotionOfDarwinismModVariables.PLAYER_VARIABLES).orElseGet(PotionOfDarwinismModVariables.PlayerVariables::new).darwinismAdrenaline / 3), false, false));
+		if (entity.getCapability(PotionOfDarwinismModVariables.PLAYER_VARIABLES).orElseGet(PotionOfDarwinismModVariables.PlayerVariables::new).darwinismAdrenaline > 0) {
 			{
-				PotionOfDarwinismModVariables.PlayerVariables _vars = entity.getData(PotionOfDarwinismModVariables.PLAYER_VARIABLES);
-				_vars.darwinismAdrenaline = entity.getData(PotionOfDarwinismModVariables.PLAYER_VARIABLES).darwinismAdrenaline - 0.05;
-				_vars.markSyncDirty();
+				entity.getCapability(PotionOfDarwinismModVariables.PLAYER_VARIABLES).ifPresent(capability -> {
+					capability.darwinismAdrenaline = entity.getCapability(PotionOfDarwinismModVariables.PLAYER_VARIABLES).orElseGet(PotionOfDarwinismModVariables.PlayerVariables::new).darwinismAdrenaline - 0.05;
+					capability.markSyncDirty();
+				});
 			}
 		}
 	}

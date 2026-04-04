@@ -29,19 +29,21 @@ public class AdaptationLogicProcedure {
 		}
 		if (entity.isSprinting()) {
 			{
-				PotionOfDarwinismModVariables.PlayerVariables _vars = entity.getData(PotionOfDarwinismModVariables.PLAYER_VARIABLES);
-				_vars.sprintCounter = entity.getData(PotionOfDarwinismModVariables.PLAYER_VARIABLES).sprintCounter + 1;
-				_vars.markSyncDirty();
+				entity.getCapability(PotionOfDarwinismModVariables.PLAYER_VARIABLES).ifPresent(capability -> {
+					capability.sprintCounter = entity.getCapability(PotionOfDarwinismModVariables.PLAYER_VARIABLES).orElseGet(PotionOfDarwinismModVariables.PlayerVariables::new).sprintCounter + 1;
+					capability.markSyncDirty();
+				});
 			}
-			if (entity.getData(PotionOfDarwinismModVariables.PLAYER_VARIABLES).sprintCounter > 60) {
+			if (entity.getCapability(PotionOfDarwinismModVariables.PLAYER_VARIABLES).orElseGet(PotionOfDarwinismModVariables.PlayerVariables::new).sprintCounter > 60) {
 				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 					_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 1, false, false));
 			}
 		} else {
 			{
-				PotionOfDarwinismModVariables.PlayerVariables _vars = entity.getData(PotionOfDarwinismModVariables.PLAYER_VARIABLES);
-				_vars.sprintCounter = 0;
-				_vars.markSyncDirty();
+				entity.getCapability(PotionOfDarwinismModVariables.PLAYER_VARIABLES).ifPresent(capability -> {
+					capability.sprintCounter = 0;
+					capability.markSyncDirty();
+				});
 			}
 		}
 		if ((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) < 2) {

@@ -1,9 +1,9 @@
 package net.mcreator.potionofdarwinism.procedures;
 
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.bus.api.Event;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
@@ -13,11 +13,11 @@ import net.mcreator.potionofdarwinism.init.PotionOfDarwinismModMobEffects;
 
 import javax.annotation.Nullable;
 
-@EventBusSubscriber
+@Mod.EventBusSubscriber
 public class DamageTriggerDarwinism2Procedure {
 	@SubscribeEvent
-	public static void onEntityAttacked(LivingIncomingDamageEvent event) {
-		if (event.getEntity() != null) {
+	public static void onEntityAttacked(LivingAttackEvent event) {
+		if (event != null && event.getEntity() != null) {
 			execute(event, event.getEntity(), event.getAmount());
 		}
 	}
@@ -29,17 +29,19 @@ public class DamageTriggerDarwinism2Procedure {
 	private static void execute(@Nullable Event event, Entity entity, double amount) {
 		if (entity == null)
 			return;
-		if (entity instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(PotionOfDarwinismModMobEffects.DARWINISM_2) && amount > 0) {
+		if (entity instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(PotionOfDarwinismModMobEffects.DARWINISM_2.get()) && amount > 0) {
 			{
-				PotionOfDarwinismModVariables.PlayerVariables _vars = entity.getData(PotionOfDarwinismModVariables.PLAYER_VARIABLES);
-				_vars.darwinismAdrenaline = entity.getData(PotionOfDarwinismModVariables.PLAYER_VARIABLES).darwinismAdrenaline + 2;
-				_vars.markSyncDirty();
+				entity.getCapability(PotionOfDarwinismModVariables.PLAYER_VARIABLES).ifPresent(capability -> {
+					capability.darwinismAdrenaline = entity.getCapability(PotionOfDarwinismModVariables.PLAYER_VARIABLES).orElseGet(PotionOfDarwinismModVariables.PlayerVariables::new).darwinismAdrenaline + 2;
+					capability.markSyncDirty();
+				});
 			}
-			if (entity.getData(PotionOfDarwinismModVariables.PLAYER_VARIABLES).darwinismAdrenaline > 15) {
+			if (entity.getCapability(PotionOfDarwinismModVariables.PLAYER_VARIABLES).orElseGet(PotionOfDarwinismModVariables.PlayerVariables::new).darwinismAdrenaline > 15) {
 				{
-					PotionOfDarwinismModVariables.PlayerVariables _vars = entity.getData(PotionOfDarwinismModVariables.PLAYER_VARIABLES);
-					_vars.darwinismAdrenaline = 15;
-					_vars.markSyncDirty();
+					entity.getCapability(PotionOfDarwinismModVariables.PLAYER_VARIABLES).ifPresent(capability -> {
+						capability.darwinismAdrenaline = 15;
+						capability.markSyncDirty();
+					});
 				}
 			}
 		}

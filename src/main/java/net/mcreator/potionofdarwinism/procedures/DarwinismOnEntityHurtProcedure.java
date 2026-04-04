@@ -1,9 +1,9 @@
 package net.mcreator.potionofdarwinism.procedures;
 
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.bus.api.Event;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
@@ -16,11 +16,11 @@ import net.minecraft.core.registries.Registries;
 
 import javax.annotation.Nullable;
 
-@EventBusSubscriber
+@Mod.EventBusSubscriber
 public class DarwinismOnEntityHurtProcedure {
 	@SubscribeEvent
-	public static void onEntityAttacked(LivingDamageEvent.Pre event) {
-		if (event.getEntity() != null) {
+	public static void onEntityAttacked(LivingHurtEvent event) {
+		if (event != null && event.getEntity() != null) {
 			execute(event, event.getSource(), event.getEntity());
 		}
 	}
@@ -32,7 +32,7 @@ public class DarwinismOnEntityHurtProcedure {
 	private static void execute(@Nullable Event event, DamageSource damagesource, Entity entity) {
 		if (damagesource == null || entity == null)
 			return;
-		if (damagesource.is(TagKey.create(Registries.DAMAGE_TYPE, ResourceLocation.parse("minecraft:is_explosion")))) {
+		if (damagesource.is(TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("minecraft:is_explosion")))) {
 			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 				_entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100, 2, false, false));
 		}

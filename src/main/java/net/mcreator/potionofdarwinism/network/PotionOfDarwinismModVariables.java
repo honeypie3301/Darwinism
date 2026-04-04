@@ -1,81 +1,126 @@
 package net.mcreator.potionofdarwinism.network;
 
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.common.util.INBTSerializable;
-import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.bus.api.SubscribeEvent;
+import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.network.NetworkEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.common.util.INBTSerializable;
+import net.minecraftforge.common.util.FakePlayer;
+import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
+import net.minecraftforge.common.capabilities.ICapabilitySerializable;
+import net.minecraftforge.common.capabilities.CapabilityToken;
+import net.minecraftforge.common.capabilities.CapabilityManager;
+import net.minecraftforge.common.capabilities.Capability;
 
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.network.protocol.PacketFlow;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.Direction;
+import net.minecraft.client.Minecraft;
 
 import net.mcreator.potionofdarwinism.PotionOfDarwinismMod;
 
 import java.util.function.Supplier;
 
-@EventBusSubscriber
+@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class PotionOfDarwinismModVariables {
-	public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, PotionOfDarwinismMod.MODID);
-	public static final Supplier<AttachmentType<PlayerVariables>> PLAYER_VARIABLES = ATTACHMENT_TYPES.register("player_variables", () -> AttachmentType.serializable(() -> new PlayerVariables()).build());
-
 	@SubscribeEvent
 	public static void init(FMLCommonSetupEvent event) {
-		PotionOfDarwinismMod.addNetworkMessage(PlayerVariablesSyncMessage.TYPE, PlayerVariablesSyncMessage.STREAM_CODEC, PlayerVariablesSyncMessage::handleData);
+		PotionOfDarwinismMod.addNetworkMessage(PlayerVariablesSyncMessage.class, PlayerVariablesSyncMessage::buffer, PlayerVariablesSyncMessage::new, PlayerVariablesSyncMessage::handleData);
 	}
 
 	@SubscribeEvent
-	public static void onPlayerLoggedInSyncPlayerVariables(PlayerEvent.PlayerLoggedInEvent event) {
-		if (event.getEntity() instanceof ServerPlayer player)
-			PacketDistributor.sendToPlayer(player, new PlayerVariablesSyncMessage(player.getData(PLAYER_VARIABLES)));
+	public static void init(RegisterCapabilitiesEvent event) {
+		event.register(PlayerVariables.class);
 	}
 
-	@SubscribeEvent
-	public static void onPlayerRespawnedSyncPlayerVariables(PlayerEvent.PlayerRespawnEvent event) {
-		if (event.getEntity() instanceof ServerPlayer player)
-			PacketDistributor.sendToPlayer(player, new PlayerVariablesSyncMessage(player.getData(PLAYER_VARIABLES)));
-	}
+	@Mod.EventBusSubscriber
+	public static class EventBusVariableHandlers {
+		@SubscribeEvent
+		public static void onPlayerLoggedInSyncPlayerVariables(PlayerEvent.PlayerLoggedInEvent event) {
+			if (event.getEntity() instanceof ServerPlayer player)
+				player.getCapability(PLAYER_VARIABLES).ifPresent(capability -> PotionOfDarwinismMod.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> player), new PlayerVariablesSyncMessage(capability)));
+		}
 
-	@SubscribeEvent
-	public static void onPlayerChangedDimensionSyncPlayerVariables(PlayerEvent.PlayerChangedDimensionEvent event) {
-		if (event.getEntity() instanceof ServerPlayer player)
-			PacketDistributor.sendToPlayer(player, new PlayerVariablesSyncMessage(player.getData(PLAYER_VARIABLES)));
-	}
+		@SubscribeEvent
+		public static void onPlayerRespawnedSyncPlayerVariables(PlayerEvent.PlayerRespawnEvent event) {
+			if (event.getEntity() instanceof ServerPlayer player)
+				player.getCapability(PLAYER_VARIABLES).ifPresent(capability -> PotionOfDarwinismMod.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> player), new PlayerVariablesSyncMessage(capability)));
+		}
 
-	@SubscribeEvent
-	public static void onPlayerTickUpdateSyncPlayerVariables(PlayerTickEvent.Post event) {
-		if (event.getEntity() instanceof ServerPlayer player && player.getData(PLAYER_VARIABLES)._syncDirty) {
-			PacketDistributor.sendToPlayer(player, new PlayerVariablesSyncMessage(player.getData(PLAYER_VARIABLES)));
-			player.getData(PLAYER_VARIABLES)._syncDirty = false;
+		@SubscribeEvent
+		public static void onPlayerChangedDimensionSyncPlayerVariables(PlayerEvent.PlayerChangedDimensionEvent event) {
+			if (event.getEntity() instanceof ServerPlayer player)
+				player.getCapability(PLAYER_VARIABLES).ifPresent(capability -> PotionOfDarwinismMod.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> player), new PlayerVariablesSyncMessage(capability)));
+		}
+
+		@SubscribeEvent
+		public static void onPlayerTickUpdateSyncPlayerVariables(TickEvent.PlayerTickEvent event) {
+			if (event.phase == TickEvent.Phase.END && event.player instanceof ServerPlayer player) {
+				player.getCapability(PLAYER_VARIABLES).ifPresent(capability -> {
+					if (capability._syncDirty) {
+						PotionOfDarwinismMod.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> player), new PlayerVariablesSyncMessage(capability));
+						capability._syncDirty = false;
+					}
+				});
+			}
+		}
+
+		@SubscribeEvent
+		public static void clonePlayer(PlayerEvent.Clone event) {
+			event.getOriginal().revive();
+			event.getOriginal().getCapability(PLAYER_VARIABLES).ifPresent(original -> {
+				event.getEntity().getCapability(PLAYER_VARIABLES).ifPresent(clone -> {
+					clone.sprintCounter = original.sprintCounter;
+					clone.jumpCharge = original.jumpCharge;
+					clone.solarGazeCharge = original.solarGazeCharge;
+					clone.meltProgress2 = original.meltProgress2;
+					clone.darwinismAdrenaline = original.darwinismAdrenaline;
+					if (!event.isWasDeath()) {
+						clone.isLaserActive = original.isLaserActive;
+						clone.isKeyPressed = original.isKeyPressed;
+					}
+				});
+			});
 		}
 	}
 
-	@SubscribeEvent
-	public static void clonePlayer(PlayerEvent.Clone event) {
-		PlayerVariables original = event.getOriginal().getData(PLAYER_VARIABLES);
-		PlayerVariables clone = new PlayerVariables();
-		clone.sprintCounter = original.sprintCounter;
-		clone.jumpCharge = original.jumpCharge;
-		clone.solarGazeCharge = original.solarGazeCharge;
-		clone.meltProgress2 = original.meltProgress2;
-		clone.darwinismAdrenaline = original.darwinismAdrenaline;
-		if (!event.isWasDeath()) {
-			clone.isLaserActive = original.isLaserActive;
-			clone.isKeyPressed = original.isKeyPressed;
+	public static final Capability<PlayerVariables> PLAYER_VARIABLES = CapabilityManager.get(new CapabilityToken<PlayerVariables>() {
+	});
+
+	@Mod.EventBusSubscriber
+	private static class PlayerVariablesProvider implements ICapabilitySerializable<CompoundTag> {
+		@SubscribeEvent
+		public static void onAttachCapabilities(AttachCapabilitiesEvent<Entity> event) {
+			if (event.getObject() instanceof Player && !(event.getObject() instanceof FakePlayer))
+				event.addCapability(new ResourceLocation("potion_of_darwinism", "player_variables"), new PlayerVariablesProvider());
 		}
-		event.getEntity().setData(PLAYER_VARIABLES, clone);
+
+		private final PlayerVariables playerVariables = new PlayerVariables();
+		private final LazyOptional<PlayerVariables> instance = LazyOptional.of(() -> playerVariables);
+
+		@Override
+		public <T> LazyOptional<T> getCapability(Capability<T> cap, Direction side) {
+			return cap == PLAYER_VARIABLES ? instance.cast() : LazyOptional.empty();
+		}
+
+		@Override
+		public CompoundTag serializeNBT() {
+			return playerVariables.serializeNBT();
+		}
+
+		@Override
+		public void deserializeNBT(CompoundTag nbt) {
+			playerVariables.deserializeNBT(nbt);
+		}
 	}
 
 	public static class PlayerVariables implements INBTSerializable<CompoundTag> {
@@ -89,7 +134,7 @@ public class PotionOfDarwinismModVariables {
 		public double darwinismAdrenaline = 0;
 
 		@Override
-		public CompoundTag serializeNBT(HolderLookup.Provider lookupProvider) {
+		public CompoundTag serializeNBT() {
 			CompoundTag nbt = new CompoundTag();
 			nbt.putDouble("sprintCounter", sprintCounter);
 			nbt.putDouble("jumpCharge", jumpCharge);
@@ -102,7 +147,7 @@ public class PotionOfDarwinismModVariables {
 		}
 
 		@Override
-		public void deserializeNBT(HolderLookup.Provider lookupProvider, CompoundTag nbt) {
+		public void deserializeNBT(CompoundTag nbt) {
 			sprintCounter = nbt.getDouble("sprintCounter");
 			jumpCharge = nbt.getDouble("jumpCharge");
 			solarGazeCharge = nbt.getDouble("solarGazeCharge");
@@ -117,27 +162,23 @@ public class PotionOfDarwinismModVariables {
 		}
 	}
 
-	public record PlayerVariablesSyncMessage(PlayerVariables data) implements CustomPacketPayload {
-		public static final Type<PlayerVariablesSyncMessage> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(PotionOfDarwinismMod.MODID, "player_variables_sync"));
-		public static final StreamCodec<RegistryFriendlyByteBuf, PlayerVariablesSyncMessage> STREAM_CODEC = StreamCodec
-				.of((RegistryFriendlyByteBuf buffer, PlayerVariablesSyncMessage message) -> buffer.writeNbt(message.data().serializeNBT(buffer.registryAccess())), (RegistryFriendlyByteBuf buffer) -> {
-					PlayerVariablesSyncMessage message = new PlayerVariablesSyncMessage(new PlayerVariables());
-					message.data.deserializeNBT(buffer.registryAccess(), buffer.readNbt());
-					return message;
-				});
-
-		@Override
-		public Type<PlayerVariablesSyncMessage> type() {
-			return TYPE;
+	public record PlayerVariablesSyncMessage(PlayerVariables data) {
+		public PlayerVariablesSyncMessage(FriendlyByteBuf buffer) {
+			this(new PlayerVariables());
+			data.deserializeNBT(buffer.readNbt());
 		}
 
-		public static void handleData(final PlayerVariablesSyncMessage message, final IPayloadContext context) {
-			if (context.flow() == PacketFlow.CLIENTBOUND && message.data != null) {
-				context.enqueueWork(() -> context.player().getData(PLAYER_VARIABLES).deserializeNBT(context.player().registryAccess(), message.data.serializeNBT(context.player().registryAccess()))).exceptionally(e -> {
-					context.connection().disconnect(Component.literal(e.getMessage()));
-					return null;
-				});
-			}
+		public static void buffer(PlayerVariablesSyncMessage message, FriendlyByteBuf buffer) {
+			buffer.writeNbt(message.data().serializeNBT());
+		}
+
+		public static void handleData(final PlayerVariablesSyncMessage message, final Supplier<NetworkEvent.Context> contextSupplier) {
+			NetworkEvent.Context context = contextSupplier.get();
+			context.enqueueWork(() -> {
+				if (!context.getDirection().getReceptionSide().isServer() && message.data != null)
+					Minecraft.getInstance().player.getCapability(PLAYER_VARIABLES).ifPresent(cap -> cap.deserializeNBT(message.data.serializeNBT()));
+			});
+			context.setPacketHandled(true);
 		}
 	}
 }
