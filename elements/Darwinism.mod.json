@@ -17,8 +17,20 @@
     "renderStatusInHUD": true,
     "isCuredbyHoney": false,
     "modifiers": [],
+    "onStarted": {
+      "name": "DarwinismEffectStartedapplied"
+    },
     "onActiveTick": {
       "name": "AdaptationLogic"
+    },
+    "onExpired": {
+      "name": "DarwinismEffectExpires"
+    },
+    "onMobHurt": {
+      "name": "DarwinismOnEntityHurt"
+    },
+    "onMobRemoved": {
+      "name": "RespawnSafetyNet"
     }
   }
 }

@@ -67,7 +67,13 @@ public class PotionOfDarwinismModVariables {
 		PlayerVariables original = event.getOriginal().getData(PLAYER_VARIABLES);
 		PlayerVariables clone = new PlayerVariables();
 		clone.sprintCounter = original.sprintCounter;
+		clone.jumpCharge = original.jumpCharge;
+		clone.solarGazeCharge = original.solarGazeCharge;
+		clone.meltProgress2 = original.meltProgress2;
+		clone.darwinismAdrenaline = original.darwinismAdrenaline;
 		if (!event.isWasDeath()) {
+			clone.isLaserActive = original.isLaserActive;
+			clone.isKeyPressed = original.isKeyPressed;
 		}
 		event.getEntity().setData(PLAYER_VARIABLES, clone);
 	}
@@ -75,17 +81,35 @@ public class PotionOfDarwinismModVariables {
 	public static class PlayerVariables implements INBTSerializable<CompoundTag> {
 		boolean _syncDirty = false;
 		public double sprintCounter = 0;
+		public double jumpCharge = 0;
+		public double solarGazeCharge = 0;
+		public double meltProgress2 = 0;
+		public boolean isLaserActive = false;
+		public boolean isKeyPressed = false;
+		public double darwinismAdrenaline = 0;
 
 		@Override
 		public CompoundTag serializeNBT(HolderLookup.Provider lookupProvider) {
 			CompoundTag nbt = new CompoundTag();
 			nbt.putDouble("sprintCounter", sprintCounter);
+			nbt.putDouble("jumpCharge", jumpCharge);
+			nbt.putDouble("solarGazeCharge", solarGazeCharge);
+			nbt.putDouble("meltProgress2", meltProgress2);
+			nbt.putBoolean("isLaserActive", isLaserActive);
+			nbt.putBoolean("isKeyPressed", isKeyPressed);
+			nbt.putDouble("darwinismAdrenaline", darwinismAdrenaline);
 			return nbt;
 		}
 
 		@Override
 		public void deserializeNBT(HolderLookup.Provider lookupProvider, CompoundTag nbt) {
 			sprintCounter = nbt.getDouble("sprintCounter");
+			jumpCharge = nbt.getDouble("jumpCharge");
+			solarGazeCharge = nbt.getDouble("solarGazeCharge");
+			meltProgress2 = nbt.getDouble("meltProgress2");
+			isLaserActive = nbt.getBoolean("isLaserActive");
+			isKeyPressed = nbt.getBoolean("isKeyPressed");
+			darwinismAdrenaline = nbt.getDouble("darwinismAdrenaline");
 		}
 
 		public void markSyncDirty() {

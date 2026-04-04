@@ -1,0 +1,36 @@
+{
+  "_fv": 79,
+  "_type": "potioneffect",
+  "definition": {
+    "effectName": "Darwinism",
+    "icon": "darwinism_2",
+    "color": {
+      "value": -16759931,
+      "falpha": 0.0
+    },
+    "onAddedSound": {
+      "value": ""
+    },
+    "isInstant": false,
+    "mobEffectCategory": "BENEFICIAL",
+    "renderStatusInInventory": true,
+    "renderStatusInHUD": true,
+    "isCuredbyHoney": false,
+    "modifiers": [],
+    "onStarted": {
+      "name": "Darwinism2EffectStartedapplied"
+    },
+    "onActiveTick": {
+      "name": "AdaptationLogic2"
+    },
+    "onExpired": {
+      "name": "Darwinism2EffectExpires"
+    },
+    "onMobHurt": {
+      "name": "DarwinismOnEntityHurt"
+    },
+    "onMobRemoved": {
+      "name": "RespawnSafetyNet2"
+    }
+  }
+}
