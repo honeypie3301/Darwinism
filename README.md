@@ -1,33 +1,19 @@
 # Darwinism
 
-**Darwinism** is a Minecraft mod that introduces a dynamic biological adaptation system. Instead of static buffs, your character evolves in real-time based on environmental triggers, physical health, and movement patterns.
+A Minecraft mod that makes your character adapt to the world around them. Sprint long enough and you'll move faster. Get cornered with a sliver of health and your body kicks into overdrive. No static buffs, just adaptation.
 
-## Biological Adaptations
+## How it works
 
-The core of the mod is the **Adaptation Logic**, which monitors your state 20 times per second to trigger specific "evolutions":
+**Movement**
+- Sprint long enough → Speed burst
+- Swing a tool near blocks → Haste
+- Hold a crouch, then release → powerful jump
 
-### Kinetic Evolution
-* **Speed Burst:** Sprinting for more than 3 seconds (60 ticks) adapts your muscle fibers, granting a **Speed II** burst.
-* **Survival Instinct:** Swinging a tool or arm while facing blocks triggers haste.
-* **Charge Jump:** Sneaking on the ground allows you to "charge" a leap. Once fully charged, you receive a powerful **Jump Boost IV**.
+**Emergency**
+- Take damage → Regeneration kicks in
+- Drop to half a heart → Brief near-invulnerability
+- Starving → Chance to restore hunger automatically
 
-### Emergency Stabilization
-The serum enters an "overdrive" state when your life is threatened:
-* **Adrenaline Recovery:** Taking damage grants you regeneration.
-* **Critical Overdrive:** Dropping below 1 heart (2 HP) grants **Resistance V** (total invulnerability) and **Regen V** for 10 seconds.
-* **Metabolic Jumpstart:** When starving (below 1 hunger shank), there is a 5% chance per tick to instantly regain hunger via **Saturation**.
-
-### Environmental Awareness
-* **Optic Sensitivity:** Automatically grants **Night Vision** when entering near-total darkness (light level < 3).
-
-## Attribute Mutations
-While the Darwinism effect is active, your base physical attributes are modified:
-* **Aquatic Mastery:** Increased Swim Speed and Submerged Mining Speed.
-* **Impact Resistance:** Reduced Fall Damage and increased Safe Fall Distance.
-* **Resilience:** Enhanced Knockback and Explosion Resistance.
-
-## Technical Details & Optimization
-This mod is built with performance in mind:
-* **Attribute Management:** Attributes are set via `On Potion Applied` and `On Potion Expired` triggers to prevent server-side packet spam.
-* **Logic Efficiency:** Conditionals are prioritized (lowest health checks first) to ensure the most critical buffs take precedence.
-* **Safety Nets:** Includes global procedures to force-reset attributes on player respawn or world join, preventing "permanent mutations" after death.
+**Passive**
+- Enter darkness → Night vision
+- Always on: better swimming, reduced fall damage, explosion resistance
