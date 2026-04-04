@@ -8,5 +8,10 @@
   "item.minecraft.splash_potion.effect.darwinism_potion_2": "Splash Potion of Darwinism",
   "item.minecraft.lingering_potion.effect.darwinism_potion_2": "Lingering Potion of Darwinism",
   "item.minecraft.tipped_arrow.effect.darwinism_potion_2": "Arrow of Darwinism",
-  "effect.potion_of_darwinism.darwinism_2": "Darwinism"
+  "effect.potion_of_darwinism.darwinism_2": "Darwinism",
+  "effect.potion_of_darwinism.darwinism_3": "Darwinism",
+  "item.minecraft.lingering_potion.effect.darwinism_potion_3": "Lingering Potion of Darwinism",
+  "item.minecraft.splash_potion.effect.darwinism_potion_3": "Splash Potion of Darwinism",
+  "item.minecraft.potion.effect.darwinism_potion_3": "Potion of Darwinism",
+  "item.minecraft.tipped_arrow.effect.darwinism_potion_3": "Arrow of Darwinism"
 }
