@@ -1,15 +1,15 @@
 modLoader="javafml"
 loaderVersion="[4,)"
-license="GNU General Public License version 3 (GPLv3)"
+license="Not specified"
 
 [[mods]]
-modId="potion_of_darwinism"
-version="1.4.0"
-displayName="Potion of Darwinism"
+modId="darwinism"
+version="1.4.1"
+displayName="Darwinism"
 displayURL="https://mcreator.net"
+logoFile="logo.png"
 credits="Created using mod maker MCreator - https://mcreator.net/about"
-authors="MCreator, honeypie_3301"
-description="Evolution in a bottle."
+authors="MCreator"
 
 # Start of user code block mod configuration
 # End of user code block mod configuration
@@ -18,14 +18,14 @@ description="Evolution in a bottle."
 # Start of user code block custom mixins
 # End of user code block custom mixins
 
-[[dependencies.potion_of_darwinism]]
+[[dependencies.darwinism]]
     modId="neoforge"
     type="required"
     versionRange="[21.1.190,)"
     ordering="AFTER"
     side="BOTH"
 
-[[dependencies.potion_of_darwinism]]
+[[dependencies.darwinism]]
     modId="minecraft"
     type="required"
     versionRange="[1.21.1]"

@@ -3,9 +3,9 @@
   "_type": "potioneffect",
   "definition": {
     "effectName": "Darwinism",
-    "icon": "darwinism_2",
+    "icon": "darwinism",
     "color": {
-      "value": -16765349,
+      "value": -16750849,
       "falpha": 0.0
     },
     "onAddedSound": {
@@ -19,9 +19,72 @@
     "modifiers": [
       {
         "attribute": {
+          "value": "ATTACK_KNOCKBACK"
+        },
+        "amount": 1.0,
+        "operation": "ADD_VALUE"
+      },
+      {
+        "attribute": {
+          "value": "ATTACK_DAMAGE"
+        },
+        "amount": 4.0,
+        "operation": "ADD_VALUE"
+      },
+      {
+        "attribute": {
+          "value": "BLOCK_BREAK_SPEED"
+        },
+        "amount": 1.0,
+        "operation": "ADD_VALUE"
+      },
+      {
+        "attribute": {
+          "value": "BURNING_TIME"
+        },
+        "amount": -2.0,
+        "operation": "ADD_VALUE"
+      },
+      {
+        "attribute": {
+          "value": "SAFE_FALL_DISTANCE"
+        },
+        "amount": 1.5,
+        "operation": "ADD_VALUE"
+      },
+      {
+        "attribute": {
+          "value": "EXPLOSION_KNOCKBACK_RESISTANCE"
+        },
+        "amount": 0.3,
+        "operation": "ADD_VALUE"
+      },
+      {
+        "attribute": {
           "value": "MAX_HEALTH"
         },
-        "amount": 20.0,
+        "amount": 8.0,
+        "operation": "ADD_VALUE"
+      },
+      {
+        "attribute": {
+          "value": "OXYGEN_BONUS"
+        },
+        "amount": 0.5,
+        "operation": "ADD_VALUE"
+      },
+      {
+        "attribute": {
+          "value": "SUBMERGED_MINING_SPEED"
+        },
+        "amount": 0.6,
+        "operation": "ADD_VALUE"
+      },
+      {
+        "attribute": {
+          "value": "KNOCKBACK_RESISTANCE"
+        },
+        "amount": 0.2,
         "operation": "ADD_VALUE"
       }
     ],
@@ -29,16 +92,7 @@
       "name": "Darwinism3EffectStartedapplied"
     },
     "onActiveTick": {
-      "name": "AdaptationLogic3"
-    },
-    "onExpired": {
-      "name": "Darwinism2EffectExpires"
-    },
-    "onMobHurt": {
-      "name": "Darwinism3OnEntityHurt"
-    },
-    "onMobRemoved": {
-      "name": "RespawnSafetyNet3"
+      "name": "Darwinism3OnEffectActiveTick"
     }
   }
 }

@@ -1,0 +1,26 @@
+{
+  "_fv": 79,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Brewing",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "brewingInputStack": {
+      "value": "POTION:CUSTOM:Darwinism2Bottle"
+    },
+    "brewingIngredientStack": {
+      "value": "Items.GOLDEN_APPLE#1"
+    },
+    "brewingReturnStack": {
+      "value": "POTION:CUSTOM:Darwinism3Bottle"
+    },
+    "name": "darwinism_3_brewing",
+    "namespace": "mod"
+  }
+}

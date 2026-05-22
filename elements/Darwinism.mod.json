@@ -3,9 +3,9 @@
   "_type": "potioneffect",
   "definition": {
     "effectName": "Darwinism",
-    "icon": "output-onlinepngtools",
+    "icon": "darwinism",
     "color": {
-      "value": -16732433,
+      "value": -16750849,
       "falpha": 0.0
     },
     "onAddedSound": {
@@ -16,21 +16,48 @@
     "renderStatusInInventory": true,
     "renderStatusInHUD": true,
     "isCuredbyHoney": false,
-    "modifiers": [],
+    "modifiers": [
+      {
+        "attribute": {
+          "value": "ATTACK_KNOCKBACK"
+        },
+        "amount": 1.0,
+        "operation": "ADD_VALUE"
+      },
+      {
+        "attribute": {
+          "value": "ATTACK_DAMAGE"
+        },
+        "amount": 4.0,
+        "operation": "ADD_VALUE"
+      },
+      {
+        "attribute": {
+          "value": "BLOCK_BREAK_SPEED"
+        },
+        "amount": 1.0,
+        "operation": "ADD_VALUE"
+      },
+      {
+        "attribute": {
+          "value": "BURNING_TIME"
+        },
+        "amount": -2.0,
+        "operation": "ADD_VALUE"
+      },
+      {
+        "attribute": {
+          "value": "SAFE_FALL_DISTANCE"
+        },
+        "amount": 1.5,
+        "operation": "ADD_VALUE"
+      }
+    ],
     "onStarted": {
       "name": "DarwinismEffectStartedapplied"
     },
     "onActiveTick": {
-      "name": "AdaptationLogic"
-    },
-    "onExpired": {
-      "name": "DarwinismEffectExpires"
-    },
-    "onMobHurt": {
-      "name": "DarwinismOnEntityHurt"
-    },
-    "onMobRemoved": {
-      "name": "RespawnSafetyNet"
+      "name": "DarwinismOnEffectActiveTick"
     }
   }
 }

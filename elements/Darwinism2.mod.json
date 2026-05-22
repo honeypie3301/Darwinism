@@ -3,9 +3,9 @@
   "_type": "potioneffect",
   "definition": {
     "effectName": "Darwinism",
-    "icon": "darwinism_2",
+    "icon": "darwinism",
     "color": {
-      "value": -16759931,
+      "value": -16750849,
       "falpha": 0.0
     },
     "onAddedSound": {
@@ -16,21 +16,62 @@
     "renderStatusInInventory": true,
     "renderStatusInHUD": true,
     "isCuredbyHoney": false,
-    "modifiers": [],
+    "modifiers": [
+      {
+        "attribute": {
+          "value": "ATTACK_KNOCKBACK"
+        },
+        "amount": 1.0,
+        "operation": "ADD_VALUE"
+      },
+      {
+        "attribute": {
+          "value": "ATTACK_DAMAGE"
+        },
+        "amount": 4.0,
+        "operation": "ADD_VALUE"
+      },
+      {
+        "attribute": {
+          "value": "BLOCK_BREAK_SPEED"
+        },
+        "amount": 1.0,
+        "operation": "ADD_VALUE"
+      },
+      {
+        "attribute": {
+          "value": "BURNING_TIME"
+        },
+        "amount": -2.0,
+        "operation": "ADD_VALUE"
+      },
+      {
+        "attribute": {
+          "value": "SAFE_FALL_DISTANCE"
+        },
+        "amount": 1.5,
+        "operation": "ADD_VALUE"
+      },
+      {
+        "attribute": {
+          "value": "EXPLOSION_KNOCKBACK_RESISTANCE"
+        },
+        "amount": 0.3,
+        "operation": "ADD_VALUE"
+      },
+      {
+        "attribute": {
+          "value": "MAX_HEALTH"
+        },
+        "amount": 6.0,
+        "operation": "ADD_VALUE"
+      }
+    ],
     "onStarted": {
       "name": "Darwinism2EffectStartedapplied"
     },
     "onActiveTick": {
-      "name": "AdaptationLogic2"
-    },
-    "onExpired": {
-      "name": "Darwinism2EffectExpires"
-    },
-    "onMobHurt": {
-      "name": "DarwinismOnEntityHurt"
-    },
-    "onMobRemoved": {
-      "name": "RespawnSafetyNet2"
+      "name": "Darwinism2OnEffectActiveTick"
     }
   }
 }
