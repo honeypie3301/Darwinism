@@ -13,5 +13,10 @@
   "item.minecraft.splash_potion.effect.darwinism_3_bottle": "Splash Potion of Darwinism",
   "item.minecraft.potion.effect.darwinism_3_bottle": "Potion of Darwinism",
   "item.minecraft.lingering_potion.effect.darwinism_3_bottle": "Lingering Potion of Darwinism",
-  "item.minecraft.tipped_arrow.effect.darwinism_3_bottle": "Arrow of Darwinism"
+  "item.minecraft.tipped_arrow.effect.darwinism_3_bottle": "Arrow of Darwinism",
+  "effect.darwinism.milk_effect": "Milk",
+  "item.minecraft.splash_potion.effect.milk_bottle": "Splash Potion of Milk",
+  "item.minecraft.potion.effect.milk_bottle": "Potion of Milk",
+  "item.minecraft.lingering_potion.effect.milk_bottle": "Lingering Potion of Milk",
+  "item.minecraft.tipped_arrow.effect.milk_bottle": "Arrow of Milk"
 }

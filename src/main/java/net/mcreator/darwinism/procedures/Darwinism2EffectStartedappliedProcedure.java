@@ -13,7 +13,7 @@ public class Darwinism2EffectStartedappliedProcedure {
 			return;
 		if (entity instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(DarwinismModMobEffects.DARWINISM_3)) {
 			if (entity instanceof Player _player && !_player.level().isClientSide())
-				_player.displayClientMessage(Component.literal("Devolution refused."), true);
+				_player.displayClientMessage(Component.literal("\u00A79Devolution refused."), true);
 			if (entity instanceof LivingEntity _entity)
 				_entity.removeEffect(DarwinismModMobEffects.DARWINISM_2);
 		}

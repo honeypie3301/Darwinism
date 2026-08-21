@@ -24,12 +24,9 @@ public class Darwinism3OnEffectActiveTickProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return;
-		if (world.getMaxLocalRawBrightness(BlockPos.containing(x, y, z)) < 3) {
+		if (world.getMaxLocalRawBrightness(BlockPos.containing(x, y, z)) <= 3) {
 			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-				_entity.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, (int) Double.POSITIVE_INFINITY, 0, false, false));
-		} else {
-			if (entity instanceof LivingEntity _entity)
-				_entity.removeEffect(MobEffects.NIGHT_VISION);
+				_entity.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 60, 0, false, false));
 		}
 		if (entity.isSprinting()) {
 			{
@@ -51,12 +48,12 @@ public class Darwinism3OnEffectActiveTickProcedure {
 			}
 		}
 		if (entity.isShiftKeyDown() && entity.onGround()) {
-			if (!(entity instanceof LivingEntity _livEnt8 && _livEnt8.hasEffect(MobEffects.JUMP))) {
+			if (!(entity instanceof LivingEntity _livEnt7 && _livEnt7.hasEffect(MobEffects.JUMP))) {
 				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 					_entity.addEffect(new MobEffectInstance(MobEffects.JUMP, 10, 7, false, false));
 			}
 		} else {
-			if (entity instanceof LivingEntity _livEnt10 && _livEnt10.hasEffect(MobEffects.JUMP)) {
+			if (entity instanceof LivingEntity _livEnt9 && _livEnt9.hasEffect(MobEffects.JUMP)) {
 				if (entity instanceof LivingEntity _entity)
 					_entity.removeEffect(MobEffects.JUMP);
 			}
@@ -76,7 +73,7 @@ public class Darwinism3OnEffectActiveTickProcedure {
 				}
 			}
 		}
-		if (entity instanceof LivingEntity _livEnt23 && _livEnt23.hasEffect(MobEffects.MOVEMENT_SPEED)) {
+		if (entity instanceof LivingEntity _livEnt22 && _livEnt22.hasEffect(MobEffects.MOVEMENT_SPEED)) {
 			if (entity instanceof Player _player)
 				_player.causeFoodExhaustion((float) (-0.05));
 		}

@@ -14,7 +14,7 @@ public class Darwinism2OnEffectActiveTickProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return;
-		if (world.getMaxLocalRawBrightness(BlockPos.containing(x, y, z)) < 3) {
+		if (world.getMaxLocalRawBrightness(BlockPos.containing(x, y, z)) <= 3) {
 			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 				_entity.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, (int) Double.POSITIVE_INFINITY, 0, true, false));
 		} else {

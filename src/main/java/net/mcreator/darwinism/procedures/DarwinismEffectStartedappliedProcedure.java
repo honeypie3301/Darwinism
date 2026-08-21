@@ -15,7 +15,7 @@ public class DarwinismEffectStartedappliedProcedure {
 			if (entity instanceof LivingEntity _entity)
 				_entity.removeEffect(DarwinismModMobEffects.DARWINISM);
 			if (entity instanceof Player _player && !_player.level().isClientSide())
-				_player.displayClientMessage(Component.literal("Devolution refused."), true);
+				_player.displayClientMessage(Component.literal("\u00A79Devolution refused."), true);
 		}
 	}
 }
