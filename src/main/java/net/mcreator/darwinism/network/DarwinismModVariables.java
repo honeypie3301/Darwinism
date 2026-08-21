@@ -70,6 +70,7 @@ public class DarwinismModVariables {
 		clone.adrenaline = original.adrenaline;
 		clone.darwinismDrunkCount = original.darwinismDrunkCount;
 		clone.isDarwinismPermanent = original.isDarwinismPermanent;
+		clone.milkDrunkCount = original.milkDrunkCount;
 		if (!event.isWasDeath()) {
 			clone.darwinismTarget = original.darwinismTarget;
 		}
@@ -83,6 +84,7 @@ public class DarwinismModVariables {
 		public double darwinismDrunkCount = 0;
 		public boolean isDarwinismPermanent = false;
 		public double darwinismTarget = 0;
+		public double milkDrunkCount = 0;
 
 		@Override
 		public CompoundTag serializeNBT(HolderLookup.Provider lookupProvider) {
@@ -92,6 +94,7 @@ public class DarwinismModVariables {
 			nbt.putDouble("darwinismDrunkCount", darwinismDrunkCount);
 			nbt.putBoolean("isDarwinismPermanent", isDarwinismPermanent);
 			nbt.putDouble("darwinismTarget", darwinismTarget);
+			nbt.putDouble("milkDrunkCount", milkDrunkCount);
 			return nbt;
 		}
 
@@ -102,6 +105,7 @@ public class DarwinismModVariables {
 			darwinismDrunkCount = nbt.getDouble("darwinismDrunkCount");
 			isDarwinismPermanent = nbt.getBoolean("isDarwinismPermanent");
 			darwinismTarget = nbt.getDouble("darwinismTarget");
+			milkDrunkCount = nbt.getDouble("milkDrunkCount");
 		}
 
 		public void markSyncDirty() {

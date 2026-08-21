@@ -33,6 +33,7 @@ public class ResetDarwinismOnDeathProcedure {
 				_vars.isDarwinismPermanent = false;
 				_vars.darwinismDrunkCount = 0;
 				_vars.darwinismTarget = 0;
+				_vars.milkDrunkCount = 0;
 				_vars.markSyncDirty();
 			}
 			if (entity instanceof LivingEntity _entity)

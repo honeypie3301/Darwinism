@@ -18,7 +18,7 @@ public class Darwinism3MobEffect extends MobEffect {
 		this.addAttributeModifier(Attributes.ATTACK_DAMAGE, ResourceLocation.fromNamespaceAndPath(DarwinismMod.MODID, "effect.darwinism_3_1"), 4, AttributeModifier.Operation.ADD_VALUE);
 		this.addAttributeModifier(Attributes.BLOCK_BREAK_SPEED, ResourceLocation.fromNamespaceAndPath(DarwinismMod.MODID, "effect.darwinism_3_2"), 1, AttributeModifier.Operation.ADD_VALUE);
 		this.addAttributeModifier(Attributes.BURNING_TIME, ResourceLocation.fromNamespaceAndPath(DarwinismMod.MODID, "effect.darwinism_3_3"), -2, AttributeModifier.Operation.ADD_VALUE);
-		this.addAttributeModifier(Attributes.SAFE_FALL_DISTANCE, ResourceLocation.fromNamespaceAndPath(DarwinismMod.MODID, "effect.darwinism_3_4"), 1.5, AttributeModifier.Operation.ADD_VALUE);
+		this.addAttributeModifier(Attributes.SAFE_FALL_DISTANCE, ResourceLocation.fromNamespaceAndPath(DarwinismMod.MODID, "effect.darwinism_3_4"), 2, AttributeModifier.Operation.ADD_VALUE);
 		this.addAttributeModifier(Attributes.EXPLOSION_KNOCKBACK_RESISTANCE, ResourceLocation.fromNamespaceAndPath(DarwinismMod.MODID, "effect.darwinism_3_5"), 0.3, AttributeModifier.Operation.ADD_VALUE);
 		this.addAttributeModifier(Attributes.MAX_HEALTH, ResourceLocation.fromNamespaceAndPath(DarwinismMod.MODID, "effect.darwinism_3_6"), 8, AttributeModifier.Operation.ADD_VALUE);
 		this.addAttributeModifier(Attributes.OXYGEN_BONUS, ResourceLocation.fromNamespaceAndPath(DarwinismMod.MODID, "effect.darwinism_3_7"), 0.5, AttributeModifier.Operation.ADD_VALUE);

@@ -11,7 +11,7 @@
         "effect": {
           "value": "CUSTOM:MilkEffect"
         },
-        "duration": 1,
+        "duration": 60,
         "infinite": false,
         "amplifier": 0,
         "ambient": true,

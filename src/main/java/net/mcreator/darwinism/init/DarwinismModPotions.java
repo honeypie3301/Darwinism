@@ -17,5 +17,5 @@ public class DarwinismModPotions {
 	public static final DeferredHolder<Potion, Potion> DARWINISM_1_BOTTLE = REGISTRY.register("darwinism_1_bottle", () -> new Potion(new MobEffectInstance(DarwinismModMobEffects.DARWINISM, 3600, 0, false, true)));
 	public static final DeferredHolder<Potion, Potion> DARWINISM_2_BOTTLE = REGISTRY.register("darwinism_2_bottle", () -> new Potion(new MobEffectInstance(DarwinismModMobEffects.DARWINISM_2, 4000, 1, false, true)));
 	public static final DeferredHolder<Potion, Potion> DARWINISM_3_BOTTLE = REGISTRY.register("darwinism_3_bottle", () -> new Potion(new MobEffectInstance(DarwinismModMobEffects.DARWINISM_3, 5000, 2, false, true)));
-	public static final DeferredHolder<Potion, Potion> MILK_BOTTLE = REGISTRY.register("milk_bottle", () -> new Potion(new MobEffectInstance(DarwinismModMobEffects.MILK_EFFECT, 1, 0, true, false)));
+	public static final DeferredHolder<Potion, Potion> MILK_BOTTLE = REGISTRY.register("milk_bottle", () -> new Potion(new MobEffectInstance(DarwinismModMobEffects.MILK_EFFECT, 60, 0, true, false)));
 }
