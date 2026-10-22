@@ -1,5 +1,5 @@
 {
-  "_fv": 85,
+  "_fv": 89,
   "_type": "potioneffect",
   "definition": {
     "effectName": "Darwinism",
@@ -8,9 +8,7 @@
       "value": -16750849,
       "falpha": 0.0
     },
-    "onAddedSound": {
-      "value": ""
-    },
+    "onAddedSound": "",
     "isInstant": false,
     "mobEffectCategory": "BENEFICIAL",
     "renderStatusInInventory": true,
@@ -19,90 +17,66 @@
     "modifiers": [
       {
         "equipmentSlot": "any",
-        "attribute": {
-          "value": "ATTACK_KNOCKBACK"
-        },
+        "attribute": "ATTACK_KNOCKBACK",
         "amount": 1.0,
         "operation": "ADD_VALUE"
       },
       {
         "equipmentSlot": "any",
-        "attribute": {
-          "value": "ATTACK_DAMAGE"
-        },
+        "attribute": "ATTACK_DAMAGE",
         "amount": 4.0,
         "operation": "ADD_VALUE"
       },
       {
         "equipmentSlot": "any",
-        "attribute": {
-          "value": "BLOCK_BREAK_SPEED"
-        },
+        "attribute": "BLOCK_BREAK_SPEED",
         "amount": 1.0,
         "operation": "ADD_VALUE"
       },
       {
         "equipmentSlot": "any",
-        "attribute": {
-          "value": "BURNING_TIME"
-        },
+        "attribute": "BURNING_TIME",
         "amount": -2.0,
         "operation": "ADD_VALUE"
       },
       {
         "equipmentSlot": "any",
-        "attribute": {
-          "value": "SAFE_FALL_DISTANCE"
-        },
+        "attribute": "SAFE_FALL_DISTANCE",
         "amount": 2.0,
         "operation": "ADD_VALUE"
       },
       {
         "equipmentSlot": "any",
-        "attribute": {
-          "value": "EXPLOSION_KNOCKBACK_RESISTANCE"
-        },
+        "attribute": "EXPLOSION_KNOCKBACK_RESISTANCE",
         "amount": 0.3,
         "operation": "ADD_VALUE"
       },
       {
         "equipmentSlot": "any",
-        "attribute": {
-          "value": "MAX_HEALTH"
-        },
+        "attribute": "MAX_HEALTH",
         "amount": 8.0,
         "operation": "ADD_VALUE"
       },
       {
         "equipmentSlot": "any",
-        "attribute": {
-          "value": "OXYGEN_BONUS"
-        },
+        "attribute": "OXYGEN_BONUS",
         "amount": 0.5,
         "operation": "ADD_VALUE"
       },
       {
         "equipmentSlot": "any",
-        "attribute": {
-          "value": "SUBMERGED_MINING_SPEED"
-        },
+        "attribute": "SUBMERGED_MINING_SPEED",
         "amount": 0.6,
         "operation": "ADD_VALUE"
       },
       {
         "equipmentSlot": "any",
-        "attribute": {
-          "value": "KNOCKBACK_RESISTANCE"
-        },
+        "attribute": "KNOCKBACK_RESISTANCE",
         "amount": 0.2,
         "operation": "ADD_VALUE"
       }
     ],
-    "onStarted": {
-      "name": "Darwinism3EffectStartedapplied"
-    },
-    "onActiveTick": {
-      "name": "Darwinism3OnEffectActiveTick"
-    }
+    "onStarted": "Darwinism3EffectStartedapplied",
+    "onActiveTick": "Darwinism3OnEffectActiveTick"
   }
 }

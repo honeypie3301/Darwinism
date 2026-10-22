@@ -17,8 +17,8 @@ import net.mcreator.darwinism.DarwinismMod;
 
 public class DarwinismModMobEffects {
 	public static final DeferredRegister<MobEffect> REGISTRY = DeferredRegister.create(Registries.MOB_EFFECT, DarwinismMod.MODID);
-	public static final DeferredHolder<MobEffect, MobEffect> DARWINISM = REGISTRY.register("darwinism", () -> new DarwinismMobEffect());
-	public static final DeferredHolder<MobEffect, MobEffect> DARWINISM_2 = REGISTRY.register("darwinism_2", () -> new Darwinism2MobEffect());
-	public static final DeferredHolder<MobEffect, MobEffect> DARWINISM_3 = REGISTRY.register("darwinism_3", () -> new Darwinism3MobEffect());
-	public static final DeferredHolder<MobEffect, MobEffect> MILK_EFFECT = REGISTRY.register("milk_effect", () -> new MilkEffectMobEffect());
+	public static final DeferredHolder<MobEffect, MobEffect> DARWINISM = REGISTRY.register("darwinism", DarwinismMobEffect::new);
+	public static final DeferredHolder<MobEffect, MobEffect> DARWINISM_2 = REGISTRY.register("darwinism_2", Darwinism2MobEffect::new);
+	public static final DeferredHolder<MobEffect, MobEffect> DARWINISM_3 = REGISTRY.register("darwinism_3", Darwinism3MobEffect::new);
+	public static final DeferredHolder<MobEffect, MobEffect> MILK_EFFECT = REGISTRY.register("milk_effect", MilkEffectMobEffect::new);
 }

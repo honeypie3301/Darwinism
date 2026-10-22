@@ -1,5 +1,5 @@
 {
-  "_fv": 85,
+  "_fv": 89,
   "_type": "potion",
   "definition": {
     "potionName": "Potion of Darwinism",
@@ -8,9 +8,7 @@
     "arrowName": "Arrow of Darwinism",
     "effects": [
       {
-        "effect": {
-          "value": "CUSTOM:Darwinism2"
-        },
+        "effect": "CUSTOM:Darwinism2",
         "duration": 4000,
         "infinite": false,
         "amplifier": 1,
